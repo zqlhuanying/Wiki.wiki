@@ -34,9 +34,11 @@ HashTable容器在竞争激烈的并发环境下表现出效率低下的原因�
 
 ### ConcurrentHashMap的结构
 我们通过ConcurrentHashMap的类图来分析ConcurrentHashMap的结构。
-![ConcurrentHashMap的类图](http://ifeve.com/concurrenthashmap/concurrenthashmap%e7%b1%bb%e5%9b%be/)
-ConcurrentHashMap是由Segment数组结构和HashEntry数组结构组成。Segment是一种可重入锁ReentrantLock，在ConcurrentHashMap里扮演锁的角色，HashEntry则用于存储键值对数据。一个ConcurrentHashMap里包含一个Segment数组，Segment的结构和HashMap类似，是一种数组和链表结构， 一个Segment里包含一个HashEntry数组，每个HashEntry是一个链表结构的元素， 每个Segment守护者一个HashEntry数组里的元素,当对HashEntry数组的数据进行修改时，必须首先获得它对应的Segment锁。
-![ConcurrentHashMap结构图](http://ifeve.com/concurrenthashmap/concurrenthashmap%e7%bb%93%e6%9e%84%e5%9b%be/)
+![ConcurrentHashMap的类图](Image/ConcurrentHashMap/ConcurrentHashMap类图.jpg)
+
+ConcurrentHashMap是由Segment数组结构和HashEntry数组结构组成。Segment是一种可重入锁ReentrantLock，并于ConcurrentHashMap里扮演锁的角色，HashEntry则用于存储键值对数据。一个ConcurrentHashMap里包含一个Segment数组，Segment的结构和HashMap类似，是一种数组和链表结构， 一个Segment里包含一个HashEntry数组，每个HashEntry是一个链表结构的元素， 每个Segment守护者一个HashEntry数组里的元素,当对HashEntry数组的数据进行修改时，必须首先获得它对应的Segment锁。
+
+![ConcurrentHashMap结构图](Image/ConcurrentHashMap/ConcurrentHashMap结构图.jpg)
 
 ### ConcurrentHashMap的初始化
 ConcurrentHashMap初始化方法是通过initialCapacity，loadFactor, concurrencyLevel几个参数来初始化segments数组，段偏移量segmentShift，段掩码segmentMask和每个segment里的HashEntry数组。
